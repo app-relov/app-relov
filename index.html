@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App RELOV</title>
+<script>
+  /* Mode router: URL bersih (/hewan/3) di Vercel, #hewan-3 di pratinjau/lokal.
+     <base href="/"> membuat aset relatif tetap benar saat dibuka dari /hewan/3. */
+  (function () {
+    var h = location.hostname;
+    var path = /\.vercel\.app$/.test(h) || h === 'relov.id' || h === 'www.relov.id';
+    window.RELOV_ROUTER = path ? 'path' : 'hash';
+    if (path) document.write('<base href="/">');
+  })();
+</script>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/relov-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hdr">
+  <div class="top">
+    <a class="brand" href="#beranda" aria-label="ReLov, beranda"><span id="logo"></span></a>
+    <form class="search" id="sform" role="search">
+      <label class="sr" for="q">Search</label>
+      <input id="q" type="search" autocomplete="off">
+      <button type="submit" aria-label="Search" id="sbtn"></button>
+    </form>
+    <div class="acts">
+      <div class="lang" role="group" aria-label="Bahasa / Language">
+        <button type="button" data-act="lang" data-v="id">ID</button><button type="button" data-act="lang" data-v="en">EN</button>
+      </div>
+      <a class="ibtn hide-s" href="#katalog" data-act="favlist" id="favbtn"></a>
+      <a class="ibtn" href="#keranjang" id="cartbtn"></a>
+      <button class="ibtn" type="button" data-act="account" id="accbtn"></button>
+    </div>
+  </div>
+  <div class="msearch"><form class="search" id="mform" role="search"><label class="sr" for="mq">Search</label><input id="mq" type="search" autocomplete="off"><button type="submit" aria-label="Search" id="msbtn"></button></form></div>
+  <div class="navrow"><nav class="main" id="nav" aria-label="Menu"></nav></div>
+</header>
+<div class="loader" id="loader" role="status"></div>
+<main id="app" tabindex="-1"></main>
+<footer id="footer"></footer>
+<nav class="tabbar" id="tabbar" aria-label="Menu"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="modal"></div>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/art.js"></script>
+<script src="js/demo-api.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
