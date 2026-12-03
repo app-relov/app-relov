@@ -8,8 +8,11 @@
   /* Mode router: URL bersih (/hewan/3) di Vercel, #hewan-3 di pratinjau/lokal.
      <base href="/"> membuat aset relatif tetap benar saat dibuka dari /hewan/3. */
   (function () {
+    /* Domain sendiri: tulis di sini (tanpa https://). Domain yang tidak ada di daftar
+       ini dan bukan *.vercel.app akan memakai DATA CONTOH, bukan backend asli. */
+    var DOMAIN_SENDIRI = ['belireptilmurah.my.id', 'www.belireptilmurah.my.id'];
     var h = location.hostname;
-    var path = /\.vercel\.app$/.test(h) || h === 'relov.id' || h === 'www.relov.id';
+    var path = /\.vercel\.app$/.test(h) || DOMAIN_SENDIRI.indexOf(h) >= 0;
     window.RELOV_ROUTER = path ? 'path' : 'hash';
     if (path) document.write('<base href="/">');
   })();
